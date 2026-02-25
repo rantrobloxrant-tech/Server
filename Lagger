@@ -1,0 +1,163 @@
+--// Player
+local player = game.Players.LocalPlayer
+
+--// ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+--// OPEN BUTTON (Floating Toggle)
+local OpenButton = Instance.new("TextButton")
+OpenButton.Parent = ScreenGui
+OpenButton.Size = UDim2.new(0, 120, 0, 40)
+OpenButton.Position = UDim2.new(0, 20, 0.5, -20)
+OpenButton.Text = "Open kairoX"
+OpenButton.BackgroundColor3 = Color3.fromRGB(0,170,255)
+OpenButton.TextColor3 = Color3.new(1,1,1)
+OpenButton.Font = Enum.Font.GothamBold
+OpenButton.TextScaled = true
+OpenButton.Active = true
+OpenButton.Draggable = true
+Instance.new("UICorner", OpenButton).CornerRadius = UDim.new(0, 10)
+
+--// Main Frame
+local Main = Instance.new("Frame")
+Main.Parent = ScreenGui
+Main.Size = UDim2.new(0, 400, 0, 300)
+Main.Position = UDim2.new(0.5, -200, 0.5, -150)
+Main.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Main.BorderSizePixel = 0
+Main.Visible = false
+Main.Active = true
+Main.Draggable = true
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 12)
+
+--// Title
+local Title = Instance.new("TextLabel")
+Title.Parent = Main
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.BackgroundTransparency = 1
+Title.Text = "kairoX server lagger"
+Title.TextColor3 = Color3.fromRGB(0,170,255)
+Title.TextScaled = true
+Title.Font = Enum.Font.GothamBold
+
+--// Close Button
+local Close = Instance.new("TextButton")
+Close.Parent = Main
+Close.Size = UDim2.new(0, 40, 0, 40)
+Close.Position = UDim2.new(1, -45, 0, 5)
+Close.Text = "X"
+Close.TextScaled = true
+Close.Font = Enum.Font.GothamBold
+Close.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+Close.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", Close).CornerRadius = UDim.new(0, 8)
+
+--// Tabs Frame
+local Tabs = Instance.new("Frame")
+Tabs.Parent = Main
+Tabs.Size = UDim2.new(1, 0, 0, 40)
+Tabs.Position = UDim2.new(0, 0, 0, 50)
+Tabs.BackgroundTransparency = 1
+
+--// Content Frame
+local Content = Instance.new("Frame")
+Content.Parent = Main
+Content.Size = UDim2.new(1, -20, 1, -110)
+Content.Position = UDim2.new(0, 10, 0, 100)
+Content.BackgroundTransparency = 1
+
+--// Main Tab
+local MainTab = Instance.new("TextButton")
+MainTab.Parent = Tabs
+MainTab.Size = UDim2.new(0.5, 0, 1, 0)
+MainTab.Text = "Main"
+MainTab.BackgroundColor3 = Color3.fromRGB(40,40,40)
+MainTab.TextColor3 = Color3.new(1,1,1)
+MainTab.Font = Enum.Font.GothamBold
+MainTab.TextScaled = true
+
+--// Discord Tab
+local DiscordTab = Instance.new("TextButton")
+DiscordTab.Parent = Tabs
+DiscordTab.Size = UDim2.new(0.5, 0, 1, 0)
+DiscordTab.Position = UDim2.new(0.5, 0, 0, 0)
+DiscordTab.Text = "Discord"
+DiscordTab.BackgroundColor3 = Color3.fromRGB(40,40,40)
+DiscordTab.TextColor3 = Color3.new(1,1,1)
+DiscordTab.Font = Enum.Font.GothamBold
+DiscordTab.TextScaled = true
+
+--// Toggle Button (WITH KICK)
+local Toggle = Instance.new("TextButton")
+Toggle.Parent = Content
+Toggle.Size = UDim2.new(0, 200, 0, 60)
+Toggle.Position = UDim2.new(0.5, -100, 0.3, 0)
+Toggle.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+Toggle.TextColor3 = Color3.new(1,1,1)
+Toggle.TextScaled = true
+Toggle.Font = Enum.Font.GothamBold
+Toggle.Text = "OFF"
+Instance.new("UICorner", Toggle).CornerRadius = UDim.new(0, 10)
+
+local toggled = false
+
+Toggle.MouseButton1Click:Connect(function()
+	toggled = not toggled
+	
+	if toggled then
+		Toggle.Text = "ON"
+		Toggle.BackgroundColor3 = Color3.fromRGB(0,170,0)
+
+		-- Kick ONLY yourself
+		player:Kick("Follow like repost comment and wait 5 min to get whitelisted.")
+	else
+		Toggle.Text = "OFF"
+		Toggle.BackgroundColor3 = Color3.fromRGB(60,60,60)
+	end
+end)
+
+--// Discord Frame
+local DiscordFrame = Instance.new("Frame")
+DiscordFrame.Parent = Content
+DiscordFrame.Size = UDim2.new(1,0,1,0)
+DiscordFrame.BackgroundTransparency = 1
+DiscordFrame.Visible = false
+
+local DiscordText = Instance.new("TextLabel")
+DiscordText.Parent = DiscordFrame
+DiscordText.Size = UDim2.new(0.8,0,0,60)
+DiscordText.Position = UDim2.new(0,0,0.3,0)
+DiscordText.BackgroundTransparency = 1
+DiscordText.Text = "https://discord.gg/trgH2Z5Vu2"
+DiscordText.TextColor3 = Color3.fromRGB(0,170,255)
+DiscordText.TextScaled = true
+DiscordText.Font = Enum.Font.Gotham
+
+--// Tab Switching
+MainTab.MouseButton1Click:Connect(function()
+	Toggle.Visible = true
+	DiscordFrame.Visible = false
+end)
+
+DiscordTab.MouseButton1Click:Connect(function()
+	Toggle.Visible = false
+	DiscordFrame.Visible = true
+end)
+
+--// Open / Close Logic
+OpenButton.MouseButton1Click:Connect(function()
+	Main.Visible = not Main.Visible
+end)
+
+Close.MouseButton1Click:Connect(function()
+	Main.Visible = false
+end)
+
+--// Startup Notification
+game.StarterGui:SetCore("SendNotification", {
+	Title = "kairoX",
+	Text = "Join our discord server for Questions",
+	Duration = 6
+})
